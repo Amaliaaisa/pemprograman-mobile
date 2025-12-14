@@ -1,40 +1,34 @@
 import 'package:flutter/material.dart';
-import 'screens/profile_form.dart';
+import 'profile_page.dart';
+import 'theme.dart';
 
 void main() {
+  // Opsional: ubah warna default dari kode di sini sebelum run
+  AppTheme.setColors(
+    primary: Colors.blue.shade700,
+    background: Colors.blue.shade100,
+    inputFill: Colors.white,
+  );
+
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
 
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  // Jika ingin mengganti tema dari kode runtime, panggil setState di sini setelah memanggil AppTheme.setColors(...)
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Profile Update Form',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primaryColor: const Color(0xFF6C63FF),
-        colorScheme: ColorScheme.fromSwatch(
-          primarySwatch: Colors.blue,
-        ).copyWith(
-          secondary: const Color(0xFFFF6584),
-        ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF6C63FF),
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          elevation: 0,
-        ),
-        inputDecorationTheme: InputDecorationTheme(
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          filled: true,
-          fillColor: Colors.grey[50],
-        ),
-      ),
-      home: const ProfileFormScreen(),
+      theme: AppTheme.getTheme(),
+      home: const ProfilePage(),
     );
   }
 }
